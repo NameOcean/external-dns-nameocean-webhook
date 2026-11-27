@@ -1,0 +1,21 @@
+# Values for the external-dns Helm chart (https://kubernetes-sigs.github.io/external-dns/):
+#   kubectl create secret generic nameocean-api-key --from-literal=api-key=no_live_...
+#   helm repo add external-dns https://kubernetes-sigs.github.io/external-dns/
+#   helm upgrade --install external-dns external-dns/external-dns -f values.yaml
+provider:
+  name: webhook
+  webhook:
+    image:
+      repository: ghcr.io/nameocean/external-dns-nameocean-webhook
+      tag: 0.1.0
+    env:
+      - name: NAMEOCEAN_API_KEY
+        valueFrom:
+          secretKeyRef:
+            name: nameocean-api-key
+            key: api-key
+      - name: DOMAIN_FILTER
+        value: example.com
+domainFilters: ["example.com"]
+policy: sync
+txtOwnerId: my-cluster
